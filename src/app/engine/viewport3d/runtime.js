@@ -230,15 +230,24 @@ export function createViewport3D(options = {}) {
     else if (frame != null) globalThis.cancelAnimationFrame?.(frame);
     frame=null; loopDriver=null;
   }
+  let lastFrameError=0;
+  function reportFrameError(error) {
+    const now=Date.now();
+    if (now-lastFrameError<2000) return;
+    lastFrameError=now; console.warn('viewport3d frame error:', error);
+  }
   function start(callback,{driver='raf'} = {}) {
     checkLive();
     if (typeof callback !== 'function' || !['raf','renderer'].includes(driver)) throw new TypeError('Invalid viewport3d frame loop');
     if (driver==='renderer' && typeof renderer.setAnimationLoop!=='function') throw new Error('Renderer has no animation loop');
     if (driver==='raf' && typeof globalThis.requestAnimationFrame!=='function') throw new Error('requestAnimationFrame is unavailable');
     stop(); loop=callback; loopDriver=driver; const generation=++loopGeneration;
-    if (driver==='renderer') renderer.setAnimationLoop((...args)=>{ if (generation===loopGeneration) loop?.(...args); });
+    // A throwing frame is reported and skipped; it must never end the loop,
+    // otherwise one bad hook freezes the scene for good.
+    const guarded = (...args) => { try { loop?.(...args); } catch (error) { reportFrameError(error); } };
+    if (driver==='renderer') renderer.setAnimationLoop((...args)=>{ if (generation===loopGeneration) guarded(...args); });
     else {
-      const tick = time => { if (generation!==loopGeneration || !loop) return; loop(time); if (generation===loopGeneration && loop) frame=globalThis.requestAnimationFrame(tick); };
+      const tick = time => { if (generation!==loopGeneration || !loop) return; frame=globalThis.requestAnimationFrame(tick); guarded(time); };
       frame=globalThis.requestAnimationFrame(tick);
     }
     return stop;
