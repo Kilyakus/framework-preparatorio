@@ -3,4 +3,4 @@
  * модули объявляют совместимость (`framework: ">=1.4.0"`), приложение сверяет
  * её с этой константой при инициализации.
  */
-export const FRAMEWORK_VERSION = "1.4.0";
+export const FRAMEWORK_VERSION = "1.4.1";

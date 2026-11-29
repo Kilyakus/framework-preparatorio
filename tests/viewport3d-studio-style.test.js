@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
-import {createViewportDisplay,createViewportEnvironments} from '../src/studio/scopes/viewport3d/index.js';
+import {createViewportDisplay,createViewportEnvironments} from '../src/app/studio/scopes/viewport3d/index.js';
 test('Studio takes host colours privately, follows world-space subject and cleans resources',async()=>{
  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(),renderer={},display=createViewportDisplay();
  const object=new THREE.Object3D();object.position.set(12,0,-7);object.updateMatrixWorld(true);

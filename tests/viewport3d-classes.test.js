@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {JSDOM} from 'jsdom';
-import {mountViewportClasses} from '../src/studio/scopes/viewport3d/index.js';
+import {mountViewportClasses} from '../src/app/studio/scopes/viewport3d/index.js';
 
 test('host theme classes apply to root, portaled popup and late controls and are cleaned up', async()=>{
   const dom=new JSDOM('<body><div id="root"><header class="v3d-header b-header"></header><div data-v3d-tool-host></div></div><div data-v3d-graphics-panel></div></body>');

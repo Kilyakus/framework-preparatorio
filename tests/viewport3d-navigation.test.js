@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {JSDOM} from 'jsdom';
-import {VIEWPORT3D_TEMPLATE} from '../src/studio/scopes/viewport3d/index.js';
-import {createViewportOrbit} from '../src/studio/scopes/viewport3d/index.js';
-import {mountViewportNavigation} from '../src/studio/scopes/viewport3d/index.js';
-import {mountViewportGizmo} from '../src/studio/scopes/viewport3d/index.js';
+import {VIEWPORT3D_TEMPLATE} from '../src/app/studio/scopes/viewport3d/index.js';
+import {createViewportOrbit} from '../src/app/studio/scopes/viewport3d/index.js';
+import {mountViewportNavigation} from '../src/app/studio/scopes/viewport3d/index.js';
+import {mountViewportGizmo} from '../src/app/studio/scopes/viewport3d/index.js';
 
 function setup(orthographic=false) {
   const dom=new JSDOM(VIEWPORT3D_TEMPLATE,{pretendToBeVisual:true}),doc=dom.window.document,root=doc.querySelector('.v3d-scope');

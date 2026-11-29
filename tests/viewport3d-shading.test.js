@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {JSDOM} from 'jsdom';import * as THREE from 'three';
-import {VIEWPORT3D_SHADING_TEMPLATE,mountViewportShading} from '../src/studio/scopes/viewport3d/index.js';
+import {VIEWPORT3D_SHADING_TEMPLATE,mountViewportShading} from '../src/app/studio/scopes/viewport3d/index.js';
 test('shared shading restores shared materials and layers and follows active object',()=>{
  const dom=new JSDOM(`<main>${VIEWPORT3D_SHADING_TEMPLATE}</main>`),root=dom.window.document.querySelector('main'),scene=new THREE.Scene();
  const group=new THREE.Group(),bone=new THREE.Bone(),child=new THREE.Bone();child.position.y=1;bone.add(child);group.add(bone);const material=new THREE.MeshBasicMaterial(),mesh=new THREE.Mesh(new THREE.BoxGeometry(),material);group.add(mesh);scene.add(group);
@@ -12,7 +12,7 @@ test('shared shading restores shared materials and layers and follows active obj
 });
 
 test('object selector host is immediately before viewport mode selector',async()=>{
- const {VIEWPORT3D_HEADER_TEMPLATE}=await import('../src/studio/scopes/viewport3d/index.js');
+ const {VIEWPORT3D_HEADER_TEMPLATE}=await import('../src/app/studio/scopes/viewport3d/index.js');
  const dom=new JSDOM(VIEWPORT3D_HEADER_TEMPLATE),slot=dom.window.document.querySelector('[data-v3d-object-host]');
  assert(slot);assert(slot.nextElementSibling.matches('[data-v3d-mode-host]'));assert.equal(slot.childElementCount,0);dom.window.close();
 });

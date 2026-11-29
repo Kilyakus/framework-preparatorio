@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {JSDOM} from 'jsdom';
-import {createViewportDisplay,mountViewportDisplay} from '../src/studio/scopes/viewport3d/index.js';
+import {createViewportDisplay,mountViewportDisplay} from '../src/app/studio/scopes/viewport3d/index.js';
 
 test('map toggle, number and select settings render, update and disappear',()=>{
  const dom=new JSDOM('<div id="host"></div>'),doc=dom.window.document,host=doc.querySelector('#host'),display=createViewportDisplay(),values={props:true,size:2,palette:'a'};

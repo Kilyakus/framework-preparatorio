@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createScopeRegistry, registerScopeDefinitions } from '../src/app/main.js';
-import { createViewport3DScope, VIEWPORT3D_SCOPE } from '../src/studio/scopes/viewport3d/index.js';
+import { createViewport3DScope, VIEWPORT3D_SCOPE } from '../src/app/studio/scopes/viewport3d/index.js';
 
 class Scene {};
 class Camera { constructor() { this.isPerspectiveCamera = true; } updateProjectionMatrix() { this.updated = true; } }
@@ -68,8 +68,8 @@ test('generic activation cleans up if plugin setup throws',()=>{
   assert.equal(renderer.disposals,1);assert.equal(host.child.removed,true);
 });
 
-test('viewport3d root contains only its public entry file and README', async () => {
+test('viewport3d root contains only its public entry file', async () => {
   const { readdir } = await import('node:fs/promises');
-  const entries = await readdir(new URL('../src/studio/scopes/viewport3d/', import.meta.url), { withFileTypes: true });
-  assert.deepEqual(entries.filter(entry => entry.isFile()).map(entry => entry.name).sort(), ['README.md', 'index.js']);
+  const entries = await readdir(new URL('../src/app/studio/scopes/viewport3d/', import.meta.url), { withFileTypes: true });
+  assert.deepEqual(entries.filter(entry => entry.isFile()).map(entry => entry.name).sort(), ['index.js']);
 });

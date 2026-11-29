@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mergeConfig, loadConfig, createParams, createEventBus, parseVersion, compareVersions, satisfies } from "../src/core/index.js";
+import { mergeConfig, loadConfig, createParams, createEventBus, parseVersion, compareVersions, satisfies } from "../src/app/engine/core/index.js";
 
 test("mergeConfig сливает объекты глубоко, массивы заменяет, null сбрасывает", () => {
   const merged = mergeConfig(

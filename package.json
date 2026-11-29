@@ -1,6 +1,6 @@
 {
   "name": "framework-preparatorio",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Каркас интерфейса редактора на областях (scope): реестр областей, связывание паспорта с реализацией, доступность элементов управления, меню тулбара и справка из вкладов областей, загрузка каталога областей, сборка приложения из движков; ядро приложения: модули, контейнер компонентов, события и конфигурация",
   "type": "module",
   "license": "MIT",
@@ -32,23 +32,22 @@
     "src",
     "docs",
     "README.md",
-    "LICENSE",
-    "CHANGELOG.md"
+    "LICENSE"
   ],
   "exports": {
     ".": "./src/app/main.js",
-    "./browser": "./src/app/browser.js",
-    "./scopes": "./src/studio/scopes/index.js",
-    "./scopes/viewport3d": "./src/studio/scopes/viewport3d/index.js",
+    "./browser": "./src/app/studio/browser.js",
+    "./scopes": "./src/app/studio/scopes/index.js",
+    "./scopes/viewport3d": "./src/app/studio/scopes/viewport3d/index.js",
     "./scopes/viewport3d/styles.css": "./src/web/assets/css/viewport3d.css",
-    "./contributions": "./src/studio/contributions/view-contributions.js",
-    "./menu": "./src/studio/menu/index.js",
-    "./topbar": "./src/studio/topbar/index.js",
-    "./help": "./src/studio/help/index.js",
-    "./runtime": "./src/studio/runtime/index.js",
-    "./shell": "./src/studio/shell/index.js",
-    "./composition": "./src/app/composition/index.js",
-    "./core": "./src/core/index.js",
+    "./contributions": "./src/app/studio/contributions/view-contributions.js",
+    "./menu": "./src/app/studio/menu/index.js",
+    "./topbar": "./src/app/studio/topbar/index.js",
+    "./help": "./src/app/studio/help/index.js",
+    "./runtime": "./src/app/studio/runtime/index.js",
+    "./shell": "./src/app/studio/shell/index.js",
+    "./composition": "./src/app/studio/composition/index.js",
+    "./core": "./src/app/engine/core/index.js",
     "./package.json": "./package.json"
   },
   "scripts": {

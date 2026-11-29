@@ -1,5 +1,5 @@
 /** Optional, host-configured 3D scope. No Three.js copy is imported here. */
-import { createViewport3D, VIEWPORT3D_ID } from '../../../app/engine/viewport3d/runtime.js';
+import { createViewport3D, VIEWPORT3D_ID } from '../../../engine/viewport3d/runtime.js';
 import { VIEWPORT3D_TEMPLATE, mountViewportChrome } from './ui/ui.js';
 import { mountViewportStatus } from './ui/status.js';
 import { createViewportOrbit } from './camera/orbit.js';
@@ -7,7 +7,7 @@ import { createViewportCharacterFocus } from './camera/character-focus.js';
 import { mountViewportGizmo } from './camera/gizmo.js';
 import { mountViewportNavigation } from './camera/navigation.js';
 
-export { createViewport3D, VIEWPORT3D_ID } from '../../../app/engine/viewport3d/runtime.js';
+export { createViewport3D, VIEWPORT3D_ID } from '../../../engine/viewport3d/runtime.js';
 export { VIEWPORT3D_VIEW_MODE, VIEWPORT3D_ORBIT_TOOL, createViewportModes, mountViewportModes } from './ui/modes.js';
 export { createViewportAmbientOcclusion, setViewportAoCategory } from './graphics/ambient-occlusion.js';
 export { ViewportDynamicShadowQuality, SHADOW_SIZES, hardwareCeiling as viewportShadowHardwareCeiling } from './graphics/shadow-quality.js';
@@ -20,7 +20,7 @@ export { VIEWPORT3D_SHADING_TEMPLATE, mountViewportShading } from './ui/shading.
 export { VIEWPORT3D_STATUS_DEFAULTS, VIEWPORT3D_STATUS_TEMPLATE, composeViewportStatus, mountViewportStatus } from './ui/status.js';
 export { mountViewportClasses } from './ui/classes.js';
 export { createViewportDisplay, mountViewportDisplay, contributeStudioGrid } from './ui/display.js';
-export { BASE_MAP_ID, BASE_MAP_GRID_PALETTE, isBaseMap, createBaseMapGrid, studioMap, BUILTIN_VIEWPORT_ENVIRONMENTS } from '../../../plugins/worlds/studio.js';
+export { BASE_MAP_ID, BASE_MAP_GRID_PALETTE, isBaseMap, createBaseMapGrid, studioMap, BUILTIN_VIEWPORT_ENVIRONMENTS } from '../../../../plugins/worlds/studio.js';
 export { createGridFloorClass } from './environment/grid-floor.js';
 export { normalizeViewportEnvironment, discoverViewportEnvironments, createViewportEnvironments, mountViewportEnvironment } from './environment/environments.js';
 export { createViewportOrbit } from './camera/orbit.js';

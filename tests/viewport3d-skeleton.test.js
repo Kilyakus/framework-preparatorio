@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import * as THREE from 'three';
-import {createViewportSkeleton,boneGroupColor} from '../src/studio/scopes/viewport3d/index.js';
+import {createViewportSkeleton,boneGroupColor} from '../src/app/studio/scopes/viewport3d/index.js';
 test('shared Morphia-style skeleton has joints, tracks transforms, accepts extension weights and disposes',()=>{
  const scene=new THREE.Scene(),root=new THREE.Group(),a=new THREE.Bone(),b=new THREE.Bone(),c=new THREE.Bone();a.name='Hips';b.name='LeftArm';c.name='Head';b.position.set(1,0,0);c.position.y=1;a.add(b);b.add(c);root.add(a);scene.add(root);
  const sk=createViewportSkeleton({THREE,scene,root});sk.update();assert.deepEqual([sk.snapshot().bones,sk.snapshot().edges,sk.snapshot().visiblePoints,sk.snapshot().linesVisible],[3,2,3,true]);

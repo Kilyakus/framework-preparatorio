@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createViewport3D,VIEWPORT3D_ID} from '../src/studio/scopes/viewport3d/index.js';
+import {createViewport3D,VIEWPORT3D_ID} from '../src/app/studio/scopes/viewport3d/index.js';
 
 class Scene { constructor(){this.objects=[]} add(object){this.objects.push(object)} }
 class Camera {constructor(...args){this.args=args}}

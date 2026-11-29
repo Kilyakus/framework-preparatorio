@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createViewport3D,createViewportGraphics,normalizeViewportGraphics,createAdaptiveResolution,viewportHardwareLimits} from '../src/studio/scopes/viewport3d/index.js';
+import {createViewport3D,createViewportGraphics,normalizeViewportGraphics,createAdaptiveResolution,viewportHardwareLimits} from '../src/app/studio/scopes/viewport3d/index.js';
 
 class Scene{constructor(){this.children=[]}add(...objects){this.children.push(...objects)}traverse(fn){for(const obj of this.children)fn(obj)}}
 class Camera{constructor(){this.isPerspectiveCamera=true;this.fov=38}updateProjectionMatrix(){this.updated=(this.updated||0)+1}}

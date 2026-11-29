@@ -9,6 +9,7 @@
 // иначе два плагина молча делили бы одну вкладку или один блок разметки.
 import { validateTopbarMenus, validateTopbarSections } from '../topbar/index.js';
 import { validateHelp } from '../help/index.js';
+import { PANEL_HOSTS, ROOT_HOSTS } from '../../../config/app.js';
 
 const SCOPE_ID = /^[a-z][a-z0-9-]*$/;
 
@@ -88,8 +89,6 @@ export function createScopeRegistry() {
  * общий HTML. Разметка переносится целиком, поэтому все id и обработчики,
  * которые на них завязаны, продолжают работать.
  */
-const PANEL_HOSTS = '#studioContent, main.b-main';
-const ROOT_HOSTS = '#appRoot, body';
 
 /** Первый существующий контейнер из списка селекторов. */
 function pickContainer(root, selectors) {

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createViewport3D,createViewportGraphics} from '../src/studio/scopes/viewport3d/index.js';
+import {createViewport3D,createViewportGraphics} from '../src/app/studio/scopes/viewport3d/index.js';
 class Scene {traverse() {}}
 class Camera {}
 class Renderer {constructor(){this.domElement={remove(){}};this.shadowMap={enabled:false};this.capabilities={maxTextureSize:1024};this.pixelRatio=1}setPixelRatio(value){this.pixelRatio=value}getPixelRatio(){return this.pixelRatio}setSize(){}render(){}dispose(){}getContext(){return {MAX_RENDERBUFFER_SIZE:1,getParameter:()=>1024}}}

@@ -8,14 +8,14 @@
  * приложения, собранные вручную через `registerScopeDefinitions`, продолжают
  * работать без изменений.
  */
-import { createScopeRegistry, mountScopeNodes } from "../studio/scopes/registry.js";
-import { useScopeRegistry } from "../studio/scopes/index.js";
+import { createScopeRegistry, mountScopeNodes } from "../../studio/scopes/registry.js";
+import { useScopeRegistry } from "../../studio/scopes/index.js";
 import {
   registerScopeDefinitions,
   registerContributions,
   loadEnginePlugins,
   bindScopeImplementations,
-} from "../app/composition/register.js";
+} from "../../studio/composition/register.js";
 
 const ARRAY_FIELDS = ["engines", "pluginScopes", "loaders", "viewContributions", "viewportContributions"];
 

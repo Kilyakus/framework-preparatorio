@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { defineModule, resolveModuleOrder } from "../src/core/index.js";
+import { defineModule, resolveModuleOrder } from "../src/app/engine/core/index.js";
 
 const mod = (id, extra = {}) => defineModule({ id, version: "1.0.0", ...extra });
 

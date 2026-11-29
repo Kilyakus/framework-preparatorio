@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createApplication, defineModule, createApplicationFrom, FRAMEWORK_VERSION } from "../src/core/index.js";
+import { createApplication, defineModule, createApplicationFrom, FRAMEWORK_VERSION } from "../src/app/engine/core/index.js";
 import { readFileSync } from "node:fs";
 
 const mod = (id, extra = {}) => defineModule({ id, version: "1.0.0", ...extra });

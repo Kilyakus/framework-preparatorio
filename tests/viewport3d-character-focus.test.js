@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Vector3} from 'three';
-import {createViewportCharacterFocus} from '../src/studio/scopes/viewport3d/camera/character-focus.js';
+import {createViewportCharacterFocus} from '../src/app/studio/scopes/viewport3d/camera/character-focus.js';
 
 test('selection, preview return and control-mode follow preserve camera offset without moving actors',()=>{
   const camera={position:new Vector3(0,2,5)},controls={target:new Vector3(0,1,0),enablePan:true,enableDamping:true,update(){}};

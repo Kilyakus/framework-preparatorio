@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {discoverViewportEnvironments,normalizeViewportEnvironment,createViewportEnvironments,
-  createViewportDisplay,contributeStudioGrid,viewportRendererInfo,BASE_MAP_ID} from '../src/studio/scopes/viewport3d/index.js';
+  createViewportDisplay,contributeStudioGrid,viewportRendererInfo,BASE_MAP_ID} from '../src/app/studio/scopes/viewport3d/index.js';
 
 const load=async()=>({mount(){}});
 test('shared Vite catalogue discovers validated manifests, reserves Studio and orders plugins',()=>{

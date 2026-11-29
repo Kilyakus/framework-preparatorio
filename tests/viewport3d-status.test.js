@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
 import * as THREE from 'three';
-import {composeViewportStatus,mountViewportStatus,VIEWPORT3D_STATUS_DEFAULTS,VIEWPORT3D_TEMPLATE,createViewport3D} from '../src/studio/scopes/viewport3d/index.js';
+import {composeViewportStatus,mountViewportStatus,VIEWPORT3D_STATUS_DEFAULTS,VIEWPORT3D_TEMPLATE,createViewport3D} from '../src/app/studio/scopes/viewport3d/index.js';
 
 test('cascade merges by id and groups, supports removal, validates malformed layers',()=>{
  const spec=composeViewportStatus(VIEWPORT3D_STATUS_DEFAULTS,{groups:[{id:'info',row:1,side:'right',order:9}],items:[{id:'fps',group:'info',order:2},{id:'position',remove:true},{id:'extra',group:'info',order:1,text:'Extra'}]},
@@ -42,7 +42,7 @@ test('viewport selection API is observable and released on dispose',()=>{
 });
 
 test('standard scope mounts default status automatically, custom layers and opt out',async()=>{
- const {activateViewport3DScope}=await import('../src/studio/scopes/viewport3d/index.js');
+ const {activateViewport3DScope}=await import('../src/app/studio/scopes/viewport3d/index.js');
  const dom=new JSDOM('<section><div data-viewport3d-container></div><footer data-v3d-status></footer></section>');
  const root=dom.window.document.querySelector('section'),host=root.querySelector('[data-viewport3d-container]');
  const renderer={domElement:dom.window.document.createElement('canvas'),setSize(){},setPixelRatio(){},render(){}};

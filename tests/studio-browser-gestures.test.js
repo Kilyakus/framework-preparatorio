@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {JSDOM} from 'jsdom';
-import {installStudioBrowserGestureGuard} from '../src/studio/shell/browser-gestures.js';
+import {installStudioBrowserGestureGuard} from '../src/app/studio/shell/browser-gestures.js';
 
 test('studio mouse navigation defaults are suppressed without blocking tools or editable context menus',()=>{
   const dom=new JSDOM('<html><body><main><button>tool</button><input></main></body></html>');

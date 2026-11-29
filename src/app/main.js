@@ -34,7 +34,7 @@ export {
   mountViewportChrome,
   createViewportOrbit,
   createViewportCharacterFocus,
-} from "../studio/scopes/viewport3d/index.js";
+} from "./studio/scopes/viewport3d/index.js";
 
 export {
   createScopeRegistry,
@@ -47,7 +47,7 @@ export {
   bindScopes,
   createScopeAvailability,
   bindScopeDependencies,
-} from "../studio/scopes/index.js";
+} from "./studio/scopes/index.js";
 
 export {
   registerViewContribution,
@@ -63,7 +63,7 @@ export {
   createViewportContributionRegistry,
   normalizeMenuContribution,
   normalizeViewContribution,
-} from "../studio/contributions/view-contributions.js";
+} from "./studio/contributions/view-contributions.js";
 
 export {
   createScopeOrder,
@@ -73,6 +73,6 @@ export {
   registerContributions,
   loadEnginePlugins,
   bindScopeImplementations,
-} from "./composition/index.js";
+} from "./studio/composition/index.js";
 
-export * from "../core/index.js";
+export * from "./engine/core/index.js";

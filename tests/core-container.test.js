@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createContainer } from "../src/core/index.js";
+import { createContainer } from "../src/app/engine/core/index.js";
 
 test("компонент создаётся лениво и один раз", () => {
   const container = createContainer();

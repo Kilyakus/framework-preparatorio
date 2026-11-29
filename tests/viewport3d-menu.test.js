@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {JSDOM} from 'jsdom';
-import {VIEWPORT3D_TEMPLATE,mountViewportChrome} from '../src/studio/scopes/viewport3d/index.js';
-import {registerViewportContribution} from '../src/studio/contributions/view-contributions.js';
+import {VIEWPORT3D_TEMPLATE,mountViewportChrome} from '../src/app/studio/scopes/viewport3d/index.js';
+import {registerViewportContribution} from '../src/app/studio/contributions/view-contributions.js';
 
 function setup(classes={}){
   const dom=new JSDOM(`<!doctype html><body>${VIEWPORT3D_TEMPLATE}<div id="origin"><div id="custom" class="tab-content active" role="tabpanel"><button>Тест</button></div></div></body>`,{pretendToBeVisual:true});

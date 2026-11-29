@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createViewportModes,VIEWPORT3D_VIEW_MODE,VIEWPORT3D_ORBIT_TOOL} from '../src/studio/scopes/viewport3d/index.js';
+import {createViewportModes,VIEWPORT3D_VIEW_MODE,VIEWPORT3D_ORBIT_TOOL} from '../src/app/studio/scopes/viewport3d/index.js';
 
 test('only view and orbit are built in; applications can add independent modes',()=>{
  const calls=[],mode=createViewportModes({onModeChange:id=>{calls.push(`m:${id}`)},onToolChange:id=>{calls.push(`t:${id}`)}});
